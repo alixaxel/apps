@@ -1,0 +1,28 @@
+metadata:
+  title: Hivekeep
+  description: 'Your AI team at home: persistent agents that remember and collaborate'
+spec:
+  fullDescription: |
+    Hivekeep is a self-hosted platform of persistent AI agents. Instead of disposable chats, you get a team of agents that live on your Olares, keep their memory, work together and answer you wherever you are.
+
+    **Highlights**
+    - Agents that remember: one continuous session per agent, backed by a hybrid long-term memory. Older context is summarized, never deleted.
+    - A team, not a chatbot: agents message each other, delegate to sub-agents and run scheduled jobs and webhooks.
+    - Self-improving: agents build their own tools, mini-apps and plugins, and can manage MCP servers.
+    - Everywhere: Telegram, Discord, Slack, WhatsApp, Signal and Matrix, plus an installable web app.
+    - Your secrets stay yours: an encrypted vault keeps credentials out of prompts, and connected mail, calendar and contacts accounts never expose their tokens to agents.
+    - No black box: a context viewer and per-agent token usage show what every call costs.
+
+    **Getting started**
+    1. Open Hivekeep and create the first account. It becomes the administrator.
+    2. Add one model provider key. Anthropic, OpenAI, Google Gemini, OpenRouter, xAI, DeepSeek and others are built in. Any OpenAI-compatible endpoint can be used as well, so you can point Hivekeep at a local model server.
+    3. Chat with Queenie, the built-in setup agent. She connects providers, stores secrets in the vault and creates your first agents.
+
+    **On Olares**
+    - Hivekeep does not run models itself. It calls the provider or endpoint you configure, so no GPU is required.
+    - The database, vault, uploads, agent workspaces, plugins and the agents' home directory are kept in application data and survive restarts and upgrades.
+    - The vault encryption key is generated on first start and stored with that data. Back up the application data to keep access to your stored secrets.
+    - Agents run their tools (shell, headless browser, custom tools) inside the app container as an unprivileged user.
+    - Hivekeep sits behind your Olares sign-in. Only the endpoints that outside services must reach are public: channel and automation webhooks, plugin hooks, the external API, shared file links and mini-app frames. Each is protected by its own token or key.
+    - Telegram, Slack, WhatsApp Cloud and Signal deliver messages through webhooks, so your Olares address must be reachable from the internet for those channels.
+    - New versions arrive through Olares Market. The in-app update check is turned off.

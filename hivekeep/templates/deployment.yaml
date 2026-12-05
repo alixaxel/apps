@@ -1,0 +1,128 @@
+{{- $env := .Values.olaresEnv | default dict -}}
+{{- $domains := split "," (index (.Values.domain | default dict) "hivekeep" | default "") -}}
+{{- $domain := index $domains "_0" -}}
+{{- $publicUrl := index $env "PUBLIC_URL" | default (printf "https://%s" $domain) | trimSuffix "/" -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hivekeep
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    app: hivekeep
+spec:
+  replicas: {{ .Values.workloads.hivekeep.replicaCount }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: hivekeep
+  template:
+    metadata:
+      labels:
+        app: hivekeep
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: hivekeep
+          image: ghcr.io/marlburrow/hivekeep:1.10.0@sha256:3017d6b05b7bb780216e43f8d4f75a5ba42a745d021c4edf04f5d8023bc275f6
+          imagePullPolicy: IfNotPresent
+          # The image entrypoint expects root: it chowns /app/data and drops to
+          # an internal user with gosu. Olares prepares the mounts for UID 1000,
+          # so the server is started directly as that user instead.
+          command: ["bun", "src/server/index.ts"]
+          env:
+            # Normally exported by the entrypoint. Keep in sync with the image tag.
+            - name: HIVEKEEP_VERSION
+              value: {{ .Chart.AppVersion | quote }}
+            - name: HOME
+              value: /home/bun
+            - name: PUBLIC_URL
+              value: {{ $publicUrl | quote }}
+            - name: LOG_LEVEL
+              value: {{ index $env "LOG_LEVEL" | default "info" | quote }}
+            # New versions are delivered through Olares Market, and the in-app
+            # notice only offers docker compose instructions.
+            - name: VERSION_CHECK_ENABLED
+              value: "false"
+            {{- with index $env "TIMEZONE" }}
+            - name: TZ
+              value: {{ . | quote }}
+            - name: HIVEKEEP_TIMEZONE
+              value: {{ . | quote }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 100m
+              memory: 384Mi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          volumeMounts:
+            # SQLite database, vault key, uploads, workspaces, mini-apps, custom tools
+            - name: data
+              mountPath: /app/data
+            # Plugins are installed next to the server code, outside the data dir
+            - name: plugins
+              mountPath: /app/plugins
+            # Home of the runtime user: tools and settings the agents install
+            - name: home
+              mountPath: /home/bun
+      volumes:
+        - name: data
+          hostPath:
+            path: '{{ .Values.userspace.appData }}/data'
+            type: DirectoryOrCreate
+        - name: plugins
+          hostPath:
+            path: '{{ .Values.userspace.appData }}/plugins'
+            type: DirectoryOrCreate
+        - name: home
+          hostPath:
+            path: '{{ .Values.userspace.appData }}/home'
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hivekeep
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    app: hivekeep
+spec:
+  type: ClusterIP
+  selector:
+    app: hivekeep
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      protocol: TCP

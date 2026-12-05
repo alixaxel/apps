@@ -1,0 +1,28 @@
+metadata:
+  title: Hivekeep
+  description: "Votre équipe d'IA à la maison : des agents persistants qui se souviennent et collaborent"
+spec:
+  fullDescription: |
+    Hivekeep est une plateforme auto-hébergée d'agents IA persistants. Au lieu de conversations jetables, vous disposez d'une équipe d'agents qui vivent sur votre Olares, conservent leur mémoire, travaillent ensemble et vous répondent où que vous soyez.
+
+    **Points forts**
+    - Des agents qui se souviennent : une session continue par agent, appuyée sur une mémoire à long terme hybride. Le contexte ancien est résumé, jamais supprimé.
+    - Une équipe, pas un chatbot : les agents s'envoient des messages, délèguent à des sous-agents et exécutent des tâches planifiées et des webhooks.
+    - Auto-amélioration : les agents créent leurs propres outils, mini-apps et plugins, et peuvent gérer des serveurs MCP.
+    - Partout : Telegram, Discord, Slack, WhatsApp, Signal et Matrix, plus une application web installable.
+    - Vos secrets restent les vôtres : un coffre-fort chiffré garde les identifiants hors des prompts, et les comptes de messagerie, d'agenda et de contacts connectés n'exposent jamais leurs jetons aux agents.
+    - Pas de boîte noire : un visualiseur de contexte et la consommation de jetons par agent montrent ce que coûte chaque appel.
+
+    **Premiers pas**
+    1. Ouvrez Hivekeep et créez le premier compte. Il devient l'administrateur.
+    2. Ajoutez la clé d'un fournisseur de modèles. Anthropic, OpenAI, Google Gemini, OpenRouter, xAI, DeepSeek et d'autres sont intégrés. Tout point d'accès compatible OpenAI convient également, ce qui permet de relier Hivekeep à un serveur de modèles local.
+    3. Discutez avec Queenie, l'agent de configuration intégré. Elle connecte les fournisseurs, range les secrets dans le coffre-fort et crée vos premiers agents.
+
+    **Sur Olares**
+    - Hivekeep n'exécute pas de modèles lui-même. Il appelle le fournisseur ou le point d'accès que vous configurez, aucun GPU n'est donc nécessaire.
+    - La base de données, le coffre-fort, les fichiers envoyés, les espaces de travail des agents, les plugins et le répertoire personnel des agents sont conservés dans les données de l'application et survivent aux redémarrages et aux mises à jour.
+    - La clé de chiffrement du coffre-fort est générée au premier démarrage et stockée avec ces données. Sauvegardez les données de l'application pour garder l'accès à vos secrets enregistrés.
+    - Les agents exécutent leurs outils (shell, navigateur sans interface, outils personnalisés) dans le conteneur de l'application, avec un utilisateur non privilégié.
+    - Hivekeep est protégé par votre connexion Olares. Seuls les points d'accès que des services externes doivent atteindre sont publics : webhooks de canaux et d'automatisation, hooks de plugins, API externe, liens de fichiers partagés et cadres de mini-apps. Chacun est protégé par son propre jeton ou sa propre clé.
+    - Telegram, Slack, WhatsApp Cloud et Signal transmettent les messages par webhooks. Votre adresse Olares doit donc être accessible depuis Internet pour ces canaux.
+    - Les nouvelles versions arrivent par Olares Market. La vérification des mises à jour intégrée à l'application est désactivée.

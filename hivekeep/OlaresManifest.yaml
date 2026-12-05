@@ -1,0 +1,157 @@
+olaresManifest.version: '0.12.0'
+olaresManifest.type: app
+apiVersion: 'v3'
+metadata:
+  name: hivekeep
+  title: Hivekeep
+  description: 'Your AI team at home: persistent agents that remember and collaborate'
+  icon: https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/icon.png
+  version: 0.0.1
+  categories:
+  - Productivity_v112
+  - agents
+  tags:
+  - framework
+  - personal-assistant
+entrances:
+- name: hivekeep
+  host: hivekeep
+  port: 3000
+  title: Hivekeep
+  icon: https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/icon.png
+  authLevel: private
+  openMethod: window
+spec:
+  versionName: '1.10.0'
+  featuredImage: https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/promote-1-chat.webp
+  promoteImage:
+  - https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/promote-1-chat.webp
+  - https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/promote-2-setup.webp
+  - https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/promote-3-mini-app.webp
+  - https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/promote-4-projects.webp
+  - https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/promote-5-context.webp
+  - https://raw.githubusercontent.com/alixaxel/apps/8123eeffbb5909807a100457407175b4c0e2f85d/hivekeep/assets/promote-6-usage.webp
+  fullDescription: |
+    Hivekeep is a self-hosted platform of persistent AI agents. Instead of disposable chats, you get a team of agents that live on your Olares, keep their memory, work together and answer you wherever you are.
+
+    **Highlights**
+    - Agents that remember: one continuous session per agent, backed by a hybrid long-term memory. Older context is summarized, never deleted.
+    - A team, not a chatbot: agents message each other, delegate to sub-agents and run scheduled jobs and webhooks.
+    - Self-improving: agents build their own tools, mini-apps and plugins, and can manage MCP servers.
+    - Everywhere: Telegram, Discord, Slack, WhatsApp, Signal and Matrix, plus an installable web app.
+    - Your secrets stay yours: an encrypted vault keeps credentials out of prompts, and connected mail, calendar and contacts accounts never expose their tokens to agents.
+    - No black box: a context viewer and per-agent token usage show what every call costs.
+
+    **Getting started**
+    1. Open Hivekeep and create the first account. It becomes the administrator.
+    2. Add one model provider key. Anthropic, OpenAI, Google Gemini, OpenRouter, xAI, DeepSeek and others are built in. Any OpenAI-compatible endpoint can be used as well, so you can point Hivekeep at a local model server.
+    3. Chat with Queenie, the built-in setup agent. She connects providers, stores secrets in the vault and creates your first agents.
+
+    **On Olares**
+    - Hivekeep does not run models itself. It calls the provider or endpoint you configure, so no GPU is required.
+    - The database, vault, uploads, agent workspaces, plugins and the agents' home directory are kept in application data and survive restarts and upgrades.
+    - The vault encryption key is generated on first start and stored with that data. Back up the application data to keep access to your stored secrets.
+    - Agents run their tools (shell, headless browser, custom tools) inside the app container as an unprivileged user.
+    - Hivekeep sits behind your Olares sign-in. Only the endpoints that outside services must reach are public: channel and automation webhooks, plugin hooks, the external API, shared file links and mini-app frames. Each is protected by its own token or key.
+    - Telegram, Slack, WhatsApp Cloud and Signal deliver messages through webhooks, so your Olares address must be reachable from the internet for those channels.
+    - New versions arrive through Olares Market. The in-app update check is turned off.
+  upgradeDescription: |
+    Initial release on Olares Market, packaging Hivekeep 1.10.0.
+  developer: MarlBurroW
+  website: https://hivekeep.app
+  sourceCode: https://github.com/MarlBurroW/hivekeep
+  doc: https://hivekeep.app/docs/
+  submitter: alixaxel
+  locale:
+  - en-US
+  - zh-CN
+  - de-DE
+  - fr-FR
+  - es-ES
+  - it-IT
+  - ja-JP
+  license:
+  - text: MIT
+    url: https://github.com/MarlBurroW/hivekeep/blob/main/LICENSE
+  runAsUser: true
+  supportArch:
+  - amd64
+  - arm64
+  accelerator:
+  - mode: cpu
+    requiredCpu: 100m
+    limitedCpu: '2'
+    requiredMemory: 512Mi
+    limitedMemory: 4Gi
+    requiredDisk: 1Gi
+    limitedDisk: 30Gi
+permission:
+  appData: true
+options:
+  apiTimeout: 0
+  # Outbound SMTP for connected mail accounts
+  allowedOutboundPorts:
+  - 465
+  - 587
+  dependencies:
+  - name: olares
+    type: system
+    version: '>=1.12.7-0'
+  # Everything else stays behind Olares sign-in. Hivekeep itself serves these
+  # paths without a browser session and checks its own token, signature or key.
+  policies:
+  # Inbound channel webhooks, automation webhooks and plugin hooks
+  - uriRegex: ^/api/(channels/(telegram|slack|whatsapp|signal|plugin)|webhooks/incoming|plugin-hooks)/
+    level: public
+    oneTime: false
+    validDuration: 3600s
+    entranceName: hivekeep
+  # External API, authenticated with per-client bearer keys
+  - uriRegex: ^/api/v1/
+    level: public
+    oneTime: false
+    validDuration: 3600s
+    entranceName: hivekeep
+  # Mini-app frames run at an opaque origin and cannot send the sign-in cookie
+  - uriRegex: ^/api/mini-apps/
+    level: public
+    oneTime: false
+    validDuration: 3600s
+    entranceName: hivekeep
+  # Shared file links
+  - uriRegex: ^/s/
+    level: public
+    oneTime: false
+    validDuration: 3600s
+    entranceName: hivekeep
+workloadReplicas:
+  hivekeep: 1
+envs:
+- envName: TIMEZONE
+  required: false
+  applyOnChange: true
+  valueFrom:
+    envName: OLARES_USER_TIMEZONE
+  description: Time zone inherited from your Olares settings. Agents use it for schedules and reminders.
+- envName: PUBLIC_URL
+  type: url
+  required: false
+  editable: true
+  applyOnChange: true
+  description: Optional. Address used in webhook, invitation and shared file links. Leave empty to use the Olares address of this app. Set it only if you reach Hivekeep through a custom domain.
+- envName: LOG_LEVEL
+  type: string
+  required: false
+  editable: true
+  applyOnChange: true
+  default: info
+  options:
+  - title: Debug
+    value: debug
+  - title: Info
+    value: info
+  - title: Warn
+    value: warn
+  - title: Error
+    value: error
+  description: Server log verbosity.
