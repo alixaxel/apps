@@ -1,0 +1,6 @@
+apiVersion: v2
+name: hivekeep
+description: Self-hosted platform of persistent AI agents that remember, collaborate and answer on every channel
+type: application
+version: 0.0.1
+appVersion: '1.10.0'

@@ -1,0 +1,29 @@
+metadata:
+  title: Hivekeep
+  description: 'Ihr KI-Team zu Hause: Agenten, die sich erinnern und zusammenarbeiten'
+spec:
+  fullDescription: |
+    Hivekeep ist eine selbst gehostete Plattform für dauerhafte KI-Agenten. Statt Wegwerf-Chats erhalten Sie ein Team von Agenten, die auf Ihrem Olares leben, ihr Gedächtnis behalten, zusammenarbeiten und Ihnen antworten, wo immer Sie gerade sind.
+
+    **Highlights**
+    - Agenten, die sich erinnern: eine durchgehende Sitzung pro Agent, gestützt auf ein hybrides Langzeitgedächtnis. Älterer Kontext wird zusammengefasst, nie gelöscht.
+    - Ein Team, kein Chatbot: Agenten schreiben einander Nachrichten, delegieren an Sub-Agenten und führen geplante Aufgaben und Webhooks aus.
+    - Selbstverbessernd: Agenten bauen ihre eigenen Tools, Mini-Apps und Plugins und können MCP-Server verwalten.
+    - Überall erreichbar: Telegram, Discord, Slack, WhatsApp, Signal und Matrix, dazu eine installierbare Web-App.
+    - Ihre Geheimnisse bleiben bei Ihnen: Ein verschlüsselter Tresor hält Zugangsdaten aus den Prompts heraus, und verbundene E-Mail-, Kalender- und Kontaktkonten geben ihre Tokens nie an Agenten weiter.
+    - Keine Blackbox: Ein Kontext-Viewer und die Token-Nutzung pro Agent zeigen, was jeder Aufruf kostet.
+
+    **Erste Schritte**
+    1. Öffnen Sie Hivekeep und erstellen Sie das erste Konto. Es wird zum Administrator.
+    2. Fügen Sie den Schlüssel eines Modellanbieters hinzu. Anthropic, OpenAI, Google Gemini, OpenRouter, xAI, DeepSeek und weitere sind integriert. Jeder OpenAI-kompatible Endpunkt funktioniert ebenfalls, sodass Sie Hivekeep auch mit einem lokalen Modellserver verbinden können.
+    3. Chatten Sie mit Queenie, der integrierten Einrichtungsagentin. Sie verbindet Anbieter, legt Geheimnisse im Tresor ab und erstellt Ihre ersten Agenten.
+
+    **Auf Olares**
+    - Hivekeep führt selbst keine Modelle aus. Es ruft den Anbieter oder Endpunkt auf, den Sie konfigurieren. Eine GPU ist daher nicht erforderlich.
+    - Datenbank, Tresor, Uploads, Arbeitsbereiche der Agenten, Plugins und das Home-Verzeichnis der Agenten liegen in den Anwendungsdaten und bleiben bei Neustarts und Upgrades erhalten.
+    - Der Verschlüsselungsschlüssel des Tresors wird beim ersten Start erzeugt und zusammen mit diesen Daten gespeichert. Sichern Sie die Anwendungsdaten, um den Zugriff auf Ihre gespeicherten Geheimnisse zu behalten.
+    - Agenten führen ihre Tools (Shell, Headless-Browser, eigene Tools) im App-Container als unprivilegierter Benutzer aus.
+    - Standardmäßig haben Agenten keinen Zugriff auf Ihre Olares-Dateien. Damit sie mit Dateien in Home oder External arbeiten können, aktivieren Sie den Zugriff in den Umgebungsvariablen der Anwendung. Die Ordner erscheinen dann unter `/home/userdata/home` und `/home/userdata/external`.
+    - Hivekeep liegt hinter Ihrer Olares-Anmeldung. Öffentlich sind nur die Endpunkte, die externe Dienste erreichen müssen: Kanal- und Automatisierungs-Webhooks, Plugin-Hooks, die externe API, Links zu geteilten Dateien und Mini-App-Frames. Jeder ist durch ein eigenes Token oder einen eigenen Schlüssel geschützt.
+    - Telegram, Slack, WhatsApp Cloud und Signal liefern Nachrichten über Webhooks. Für diese Kanäle muss Ihre Olares-Adresse aus dem Internet erreichbar sein.
+    - Neue Versionen kommen über den Olares Market. Die Update-Prüfung in der App ist deaktiviert.
