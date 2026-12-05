@@ -23,6 +23,7 @@ spec:
     - La base de datos, la bóveda, los archivos subidos, los espacios de trabajo de los agentes, los plugins y el directorio personal de los agentes se guardan en los datos de la aplicación y sobreviven a reinicios y actualizaciones.
     - La clave de cifrado de la bóveda se genera en el primer arranque y se guarda junto a esos datos. Haz una copia de seguridad de los datos de la aplicación para conservar el acceso a tus secretos guardados.
     - Los agentes ejecutan sus herramientas (shell, navegador sin interfaz, herramientas personalizadas) dentro del contenedor de la aplicación como un usuario sin privilegios.
+    - De forma predeterminada, los agentes no pueden acceder a tus archivos de Olares. Para que trabajen con archivos de Home o External, activa el acceso en las variables de entorno de la aplicación. Las carpetas aparecen entonces en `/home/userdata/home` y `/home/userdata/external`.
     - Hivekeep queda detrás del inicio de sesión de Olares. Solo son públicos los endpoints a los que deben llegar servicios externos: webhooks de canales y de automatización, hooks de plugins, la API externa, enlaces de archivos compartidos y marcos de miniaplicaciones. Cada uno está protegido por su propio token o clave.
     - Telegram, Slack, WhatsApp Cloud y Signal entregan los mensajes mediante webhooks, así que tu dirección de Olares debe ser accesible desde internet para esos canales.
     - Las nuevas versiones llegan a través de Olares Market. La comprobación de actualizaciones de la aplicación está desactivada.

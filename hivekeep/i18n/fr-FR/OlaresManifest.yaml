@@ -23,6 +23,7 @@ spec:
     - La base de données, le coffre-fort, les fichiers envoyés, les espaces de travail des agents, les plugins et le répertoire personnel des agents sont conservés dans les données de l'application et survivent aux redémarrages et aux mises à jour.
     - La clé de chiffrement du coffre-fort est générée au premier démarrage et stockée avec ces données. Sauvegardez les données de l'application pour garder l'accès à vos secrets enregistrés.
     - Les agents exécutent leurs outils (shell, navigateur sans interface, outils personnalisés) dans le conteneur de l'application, avec un utilisateur non privilégié.
+    - Par défaut, les agents n'ont pas accès à vos fichiers Olares. Pour qu'ils puissent travailler sur les fichiers de Home ou d'External, activez l'accès dans les variables d'environnement de l'application. Les dossiers apparaissent alors sous `/home/userdata/home` et `/home/userdata/external`.
     - Hivekeep est protégé par votre connexion Olares. Seuls les points d'accès que des services externes doivent atteindre sont publics : webhooks de canaux et d'automatisation, hooks de plugins, API externe, liens de fichiers partagés et cadres de mini-apps. Chacun est protégé par son propre jeton ou sa propre clé.
     - Telegram, Slack, WhatsApp Cloud et Signal transmettent les messages par webhooks. Votre adresse Olares doit donc être accessible depuis Internet pour ces canaux.
     - Les nouvelles versions arrivent par Olares Market. La vérification des mises à jour intégrée à l'application est désactivée.

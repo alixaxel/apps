@@ -23,6 +23,7 @@ spec:
     - Datenbank, Tresor, Uploads, Arbeitsbereiche der Agenten, Plugins und das Home-Verzeichnis der Agenten liegen in den Anwendungsdaten und bleiben bei Neustarts und Upgrades erhalten.
     - Der Verschlüsselungsschlüssel des Tresors wird beim ersten Start erzeugt und zusammen mit diesen Daten gespeichert. Sichern Sie die Anwendungsdaten, um den Zugriff auf Ihre gespeicherten Geheimnisse zu behalten.
     - Agenten führen ihre Tools (Shell, Headless-Browser, eigene Tools) im App-Container als unprivilegierter Benutzer aus.
+    - Standardmäßig haben Agenten keinen Zugriff auf Ihre Olares-Dateien. Damit sie mit Dateien in Home oder External arbeiten können, aktivieren Sie den Zugriff in den Umgebungsvariablen der Anwendung. Die Ordner erscheinen dann unter `/home/userdata/home` und `/home/userdata/external`.
     - Hivekeep liegt hinter Ihrer Olares-Anmeldung. Öffentlich sind nur die Endpunkte, die externe Dienste erreichen müssen: Kanal- und Automatisierungs-Webhooks, Plugin-Hooks, die externe API, Links zu geteilten Dateien und Mini-App-Frames. Jeder ist durch ein eigenes Token oder einen eigenen Schlüssel geschützt.
     - Telegram, Slack, WhatsApp Cloud und Signal liefern Nachrichten über Webhooks. Für diese Kanäle muss Ihre Olares-Adresse aus dem Internet erreichbar sein.
     - Neue Versionen kommen über den Olares Market. Die Update-Prüfung in der App ist deaktiviert.

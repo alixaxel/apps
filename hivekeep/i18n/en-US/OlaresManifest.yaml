@@ -23,6 +23,7 @@ spec:
     - The database, vault, uploads, agent workspaces, plugins and the agents' home directory are kept in application data and survive restarts and upgrades.
     - The vault encryption key is generated on first start and stored with that data. Back up the application data to keep access to your stored secrets.
     - Agents run their tools (shell, headless browser, custom tools) inside the app container as an unprivileged user.
+    - Agents cannot reach your Olares files by default. To let them work with files in Home or External, enable access in the application environment variables. The folders then appear at `/home/userdata/home` and `/home/userdata/external`.
     - Hivekeep sits behind your Olares sign-in. Only the endpoints that outside services must reach are public: channel and automation webhooks, plugin hooks, the external API, shared file links and mini-app frames. Each is protected by its own token or key.
     - Telegram, Slack, WhatsApp Cloud and Signal deliver messages through webhooks, so your Olares address must be reachable from the internet for those channels.
     - New versions arrive through Olares Market. The in-app update check is turned off.

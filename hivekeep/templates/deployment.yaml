@@ -2,6 +2,11 @@
 {{- $domains := split "," (index (.Values.domain | default dict) "hivekeep" | default "") -}}
 {{- $domain := index $domains "_0" -}}
 {{- $publicUrl := index $env "PUBLIC_URL" | default (printf "https://%s" $domain) | trimSuffix "/" -}}
+{{- /* Opt-in access to the user's Olares files, off unless the user turns it on */ -}}
+{{- $homeDir := index (.Values.userspace | default dict) "userData" | default "" -}}
+{{- $externalDir := .Values.sharedlib | default "" -}}
+{{- $mountHome := and (eq (toString (index $env "ALLOW_HOME_DIR_ACCESS")) "true") (ne $homeDir "") -}}
+{{- $mountExternal := and (eq (toString (index $env "ALLOW_EXTERNAL_DIR_ACCESS")) "true") (ne $externalDir "") -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -96,6 +101,16 @@ spec:
             # Home of the runtime user: tools and settings the agents install
             - name: home
               mountPath: /home/bun
+            {{- if $mountHome }}
+            # Olares Home, only with ALLOW_HOME_DIR_ACCESS=true
+            - name: olares-home
+              mountPath: /home/userdata/home
+            {{- end }}
+            {{- if $mountExternal }}
+            # Olares External, only with ALLOW_EXTERNAL_DIR_ACCESS=true
+            - name: olares-external
+              mountPath: /home/userdata/external
+            {{- end }}
       volumes:
         - name: data
           hostPath:
@@ -109,6 +124,18 @@ spec:
           hostPath:
             path: '{{ .Values.userspace.appData }}/home'
             type: DirectoryOrCreate
+        {{- if $mountHome }}
+        - name: olares-home
+          hostPath:
+            path: {{ $homeDir | quote }}
+            type: DirectoryOrCreate
+        {{- end }}
+        {{- if $mountExternal }}
+        - name: olares-external
+          hostPath:
+            path: {{ $externalDir | quote }}
+            type: DirectoryOrCreate
+        {{- end }}
 ---
 apiVersion: v1
 kind: Service

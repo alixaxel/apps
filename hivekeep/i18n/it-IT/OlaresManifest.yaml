@@ -23,6 +23,7 @@ spec:
     - Il database, la cassaforte, i file caricati, gli spazi di lavoro degli agenti, i plugin e la directory home degli agenti sono conservati nei dati dell'applicazione e sopravvivono a riavvii e aggiornamenti.
     - La chiave di cifratura della cassaforte viene generata al primo avvio e salvata insieme a questi dati. Esegui il backup dei dati dell'applicazione per mantenere l'accesso ai segreti salvati.
     - Gli agenti eseguono i loro strumenti (shell, browser headless, strumenti personalizzati) nel container dell'app come utente senza privilegi.
+    - Per impostazione predefinita, gli agenti non possono accedere ai tuoi file su Olares. Per farli lavorare con i file in Home o External, attiva l'accesso nelle variabili d'ambiente dell'applicazione. Le cartelle compaiono quindi in `/home/userdata/home` e `/home/userdata/external`.
     - Hivekeep sta dietro l'accesso di Olares. Sono pubblici solo gli endpoint che i servizi esterni devono raggiungere: webhook dei canali e delle automazioni, hook dei plugin, l'API esterna, link ai file condivisi e frame delle mini-app. Ognuno è protetto dal proprio token o dalla propria chiave.
     - Telegram, Slack, WhatsApp Cloud e Signal consegnano i messaggi tramite webhook, quindi per questi canali il tuo indirizzo Olares deve essere raggiungibile da internet.
     - Le nuove versioni arrivano tramite Olares Market. Il controllo degli aggiornamenti interno all'app è disattivato.
